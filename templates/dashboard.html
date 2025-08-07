@@ -31,9 +31,9 @@
             margin-right: 15px;
         }
         .btc-price-custom {
-            font-size: 1.5em; /* 50% bigger than default */
+            font-size: 1.5em;      /* 50% bigger than default */
             font-weight: bold;
-            color: #F7931A; /* Official Bitcoin orange */
+            color: #F7931A;        /* Official Bitcoin orange */
             margin-left: 12px;
         }
         .container {
@@ -122,7 +122,7 @@
             border: 1px solid #4a5568;
             border-radius: 4px;
             padding: 10px 15px;
-            width: 130px !important; /* Force all tabs same size */
+            width: 130px !important;    /* Force all tabs same size */
             min-width: 130px !important;
             max-width: 130px !important;
             text-align: center !important;
@@ -165,12 +165,13 @@
             <a href="{{ url_for('settings_logout') }}">Logout</a>
         {% endif %}
     </header>
+
     <div class="container">
         <nav>
             <ul class="nav nav-tabs">
                 {% for bot_id, bot in bots.items() %}
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if bot_id == request.args.get('bot', '1.0') else '' }}" href="{{ url_for('dashboard', bot=bot_id) }}">{{ bot.name }}</a>
+                        <a class="nav-link {{ 'active' if active == bot_id else '' }}" href="{{ url_for('dashboard', active=bot_id) }}">{{ bot.name }}</a>
                     </li>
                 {% endfor %}
                 <li class="nav-item">
@@ -178,10 +179,10 @@
                 </li>
             </ul>
         </nav>
-       
+        
         <!-- Extra vertical spacing below tabs -->
         <div style="height: 36px;"></div>
-       
+        
         <!-- Bot Title, patched to remove (1.0) and only show Coinbot 1.0 etc -->
         <h2>
             {% if active == '1.0' %}
@@ -196,22 +197,28 @@
                 {{ dashboard.bot.name }}
             {% endif %}
         </h2>
+
         <p>Equity: ${{ dashboard.equity|round(2) }}</p>
+
         <p>Available: ${{ dashboard.available_cash|round(2) }}</p>
+
         <p>
             Daily P/L: {{ daily_pl|round(2) }}%
             <span style="color: {{ kill_switch_color }};">
                 (Kill Switch: {{ kill_switch_status }})
             </span>
         </p>
+
         <p>P/L: ${{ dashboard.total_pl|round(2) }}</p>
+
         <a href="{{ url_for('settings', bot=active) }}">Settings</a>
+
         <h2>Open Positions</h2>
         <table class="table table-striped">
             <thead>
                 <tr>
                     <th>Symbol</th>
-                    <th>Side</th>
+		    <th>Side</th>
                     <th>Volume</th>
                     <th>Entry</th>
                     <th>Current</th>
@@ -229,6 +236,7 @@
                 {{ dashboard.positions_html|safe }}
             </tbody>
         </table>
+
         <h2>Trade Log</h2>
         <ul class="nav nav-tabs">
             {% set today = now.strftime('%Y-%m-%d') %}

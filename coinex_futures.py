@@ -6,8 +6,6 @@ import hashlib
 import json
 from dotenv import load_dotenv
 import logging
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 # Load API keys from .env
 load_dotenv()
@@ -23,7 +21,7 @@ def get_market_info(symbol):
     Fetch market info for a symbol to get amount precision.
     Returns amount_precision (int) or default 6 on error.
     """
-    path = "/v2/market/detail"
+    path = "/v2/market/info"
     method = "GET"
     query_params = {"market": symbol}
     params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
@@ -36,16 +34,15 @@ def get_market_info(symbol):
     }
     url = BASE_URL + path + "?" + params_str
     try:
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
+        response = requests.get(url, headers=headers)
         data = response.json()
-        if data.get("code") == 0 and "data" in data and "market_info" in data["data"]:
-            return int(data["data"]["market_info"].get("amount_precision", 6))
-        logging.error(f"get_market_info: invalid response for {symbol}: {data}")
-        return 6
+        if data.get("code") == 0 and "data" in data:
+            for market in data["data"]:
+                if market.get("market") == symbol:
+                    return int(market.get("amount_precision", 6))
     except Exception as e:
-        logging.error(f"get_market_info: error for {symbol}: {e}")
-        return 6
+        logging.error(f"Error fetching market info for {symbol}: {e}")
+    return 6
 
 def sign(method, path, query_params, secret, body=None):
     params_str = ''
@@ -72,15 +69,11 @@ def get_futures_balance():
         "Content-Type": "application/json"
     }
     url = BASE_URL + path
+    response = requests.get(url, headers=headers)
     try:
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        logging.debug(f"get_futures_balance: raw response={data}")
-        return data
-    except Exception as e:
-        logging.error(f"get_futures_balance: failed to fetch balance: {e}")
-        return {"code": -1, "message": str(e), "error": str(e)}
+        return response.json()
+    except Exception:
+        return {"error": response.text}
 
 def get_open_positions():
     """
@@ -98,9 +91,8 @@ def get_open_positions():
         "Content-Type": "application/json"
     }
     url = BASE_URL + path + "?" + params_str
+    response = requests.get(url, headers=headers)
     try:
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
         data = response.json()
         logging.debug(f"get_open_positions: raw response={data}")
         open_positions = []
@@ -108,13 +100,13 @@ def get_open_positions():
             for pos in data["data"]:
                 open_positions.append({
                     "market": pos.get("market"),
-                    "open_interest": pos.get("open_interest"),
-                    "avg_entry_price": pos.get("avg_entry_price"),
-                    "mark_price": pos.get("settle_price"),
+                    "open_interest": pos.get("open_interest"),  # Updated from pos.get("amount")
+                    "avg_entry_price": pos.get("avg_entry_price"),  # Updated from pos.get("open_price")
+                    "mark_price": pos.get("settle_price"),  # Use settle_price as fallback (no mark_price in v2)
                     "leverage": pos.get("leverage"),
-                    "margin_avbl": pos.get("margin_avbl"),
+                    "margin_avbl": pos.get("margin_avbl"),  # Updated from pos.get("margin")
                     "unrealized_pnl": pos.get("unrealized_pnl"),
-                    "fee": pos.get("deal_asset_fee", "-"),
+                    "fee": pos.get("deal_asset_fee", "-"),  # Optional: If fees are available; otherwise keep default
                     "side": pos.get("side"),
                 })
         return open_positions
@@ -135,35 +127,36 @@ def cancel_all_stop_orders(market, retries=3, delay=1):
         "market_type": "FUTURES",
     }
     body_json = json.dumps(body_data, separators=(',', ':'))
-    signature, timestamp = sign(method, path, query_params, API_SECRET, body=body_json)
-    headers = {
-        "X-COINEX-KEY": API_KEY,
-        "X-COINEX-SIGN": signature,
-        "X-COINEX-TIMESTAMP": timestamp,
-        "Content-Type": "application/json"
-    }
-    url = BASE_URL + path
     for attempt in range(retries):
+        signature, timestamp = sign(method, path, query_params, API_SECRET, body=body_json)
+        headers = {
+            "X-COINEX-KEY": API_KEY,
+            "X-COINEX-SIGN": signature,
+            "X-COINEX-TIMESTAMP": timestamp,
+            "Content-Type": "application/json"
+        }
+        url = BASE_URL + path
         try:
-            response = requests.post(url, headers=headers, data=body_json, timeout=10)
-            response.raise_for_status()
-            data = response.json()
-            logging.debug(f"cancel_all_stop_orders: response for {market}: {data}")
-            return data
+            response = requests.post(url, headers=headers, data=body_json)
+            result = response.json()
+            logging.debug(f"cancel_all_stop_orders: market={market}, attempt={attempt + 1}, request={body_json}, response={result}")
+            if result.get("code") == 0:
+                return result
+            logging.warning(f"cancel_all_stop_orders: attempt {attempt + 1} failed for {market}: {result.get('message')}")
+            time.sleep(delay)
         except Exception as e:
-            logging.error(f"cancel_all_stop_orders: attempt {attempt + 1} failed for {market}: {e}")
-            if attempt < retries - 1:
-                time.sleep(delay)
+            logging.error(f"cancel_all_stop_orders: attempt {attempt + 1} error for {market}: {e}")
+            time.sleep(delay)
     return {"code": -1, "message": f"Failed to cancel stop orders for {market} after {retries} attempts"}
 
 def cancel_specific_stop_orders(market):
     """
-    Fetch and cancel specific stop orders for a given market.
-    Returns list of cancellation results.
+    Fetch and cancel specific stop orders for a market.
+    Returns a list of cancellation results.
     """
     path = "/v2/futures/pending-stop-order"
     method = "GET"
-    query_params = {"market_type": "FUTURES", "market": market}
+    query_params = {"market": market, "market_type": "FUTURES"}
     params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
     signature, timestamp = sign(method, path, query_params, API_SECRET)
     headers = {
@@ -173,37 +166,75 @@ def cancel_specific_stop_orders(market):
         "Content-Type": "application/json"
     }
     url = BASE_URL + path + "?" + params_str
-    results = []
     try:
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
+        response = requests.get(url, headers=headers)
+        logging.debug(f"cancel_specific_stop_orders: fetch response status={response.status_code}, text={response.text}")
         data = response.json()
-        if data.get("code") == 0 and "data" in data:
-            for order in data["data"]:
-                cancel_path = "/v2/futures/cancel-stop-order"
-                cancel_body = {"market": market, "market_type": "FUTURES", "stop_id": order.get("stop_id")}
-                cancel_body_json = json.dumps(cancel_body, separators=(',', ':'))
-                # Use empty query_params for POST signature
-                cancel_signature, cancel_timestamp = sign("POST", cancel_path, {}, API_SECRET, cancel_body_json)
-                cancel_headers = {
-                    "X-COINEX-KEY": API_KEY,
-                    "X-COINEX-SIGN": cancel_signature,
-                    "X-COINEX-TIMESTAMP": cancel_timestamp,
-                    "Content-Type": "application/json"
-                }
-                try:
-                    cancel_response = requests.post(BASE_URL + cancel_path, headers=cancel_headers, data=cancel_body_json, timeout=10)
-                    cancel_response.raise_for_status()
-                    data = cancel_response.json()
-                    logging.debug(f"cancel_specific_stop_orders: canceled stop_id {order.get('stop_id')} for {market}: {data}")
-                    results.append(data)
-                except Exception as e:
-                    logging.error(f"cancel_specific_stop_orders: failed to cancel stop_id {order.get('stop_id')} for {market}: {e}")
-                    results.append({"code": -1, "message": str(e)})
+        logging.debug(f"cancel_specific_stop_orders: fetch orders for {market}, response={data}")
+        if data.get("code") != 0 or "data" not in data:
+            return [{"code": -1, "message": f"Failed to fetch stop orders: {data.get('message')}"}]
+        results = []
+        for order in data["data"]:
+            stop_id = order.get("stop_id")
+            if not stop_id:
+                logging.warning(f"No stop_id found for order in {market}: {order}")
+                continue
+            cancel_path = "/v2/futures/cancel-stop-order"
+            cancel_body = {"market": market, "market_type": "FUTURES", "stop_id": stop_id}
+            cancel_body_json = json.dumps(cancel_body, sort_keys=True, separators=(',', ':'))
+            cancel_signature, cancel_timestamp = sign("POST", cancel_path, {}, API_SECRET, cancel_body_json)
+            cancel_headers = {
+                "X-COINEX-KEY": API_KEY,
+                "X-COINEX-SIGN": cancel_signature,
+                "X-COINEX-TIMESTAMP": cancel_timestamp,
+                "Content-Type": "application/json"
+            }
+            cancel_response = requests.post(BASE_URL + cancel_path, headers=cancel_headers, data=cancel_body_json)
+            cancel_result = cancel_response.json()
+            logging.debug(f"cancel_specific_stop_orders: stop_id={stop_id}, response={cancel_result}")
+            results.append(cancel_result)
         return results
     except Exception as e:
-        logging.error(f"cancel_specific_stop_orders: failed to fetch stop orders for {market}: {e}")
-        return [{"code": -1, "message": str(e)}]
+        logging.error(f"cancel_specific_stop_orders: error for {market}: {e}")
+        return [{"code": -1, "message": f"Failed to cancel specific stop orders: {e}"}]
+
+def get_trade_logs():
+    """
+    Returns a list of dicts: [{time, symbol, side, size, fill_price, leverage, fees, pl, status}, ...]
+    """
+    path = "/v2/futures/finished-order"
+    method = "GET"
+    query_params = {"market_type": "FUTURES", "limit": "50"}
+    params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
+    signature, timestamp = sign(method, path, query_params, API_SECRET)
+    headers = {
+        "X-COINEX-KEY": API_KEY,
+        "X-COINEX-SIGN": signature,
+        "X-COINEX-TIMESTAMP": timestamp,
+        "Content-Type": "application/json"
+    }
+    url = BASE_URL + path + "?" + params_str
+    response = requests.get(url, headers=headers)
+    try:
+        data = response.json()
+        trade_logs = []
+        if data.get("code") == 0 and "data" in data:
+            for trade in data["data"]:
+                trade_logs.append({
+                    "time": trade.get("created_at"),
+                    "symbol": trade.get("market"),
+                    "side": trade.get("side"),
+                    "size": trade.get("filled_amount"),
+                    "fill_price": trade.get("price"),
+                    "leverage": trade.get("leverage", "-"),
+                    "fees": trade.get("fee"),
+                    "pl": trade.get("realized_pnl"),
+                    "status": "finished",
+                })
+        return trade_logs
+    except Exception as e:
+        logging.error(f"Error fetching trade logs: {e}")
+        return []
 
 def place_futures_order(market, side, amount, leverage, price=None, order_type="market"):
     """
@@ -232,13 +263,11 @@ def place_futures_order(market, side, amount, leverage, price=None, order_type="
         "Content-Type": "application/json"
     }
     url = BASE_URL + path
+    response = requests.post(url, headers=headers, data=body_json)
     try:
-        response = requests.post(url, headers=headers, data=body_json, timeout=10)
-        response.raise_for_status()
         return response.json()
-    except Exception as e:
-        logging.error(f"place_futures_order: failed for {market}, side={side}: {e}")
-        return {"code": -1, "message": str(e)}
+    except Exception:
+        return {"error": response.text}
 
 def get_all_pending_stop_orders():
     """
@@ -258,139 +287,12 @@ def get_all_pending_stop_orders():
     }
     url = BASE_URL + path + "?" + params_str
     try:
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
+        response = requests.get(url, headers=headers)
         data = response.json()
         logging.debug(f"get_all_pending_stop_orders: raw response={data}")
         if data.get("code") == 0 and "data" in data:
             return data["data"]
-        logging.error(f"get_all_pending_stop_orders: invalid response: {data}")
         return []
     except Exception as e:
-        logging.error(f"get_all_pending_stop_orders: error fetching stop orders: {e}")
+        logging.error(f"Error fetching all pending stop orders: {e}")
         return []
-
-def place_stop_order(market, side, amount, trigger_price, trigger_price_type="mark_price"):
-    """
-    Place a stop order (stop-loss or take-profit) for a given market.
-    """
-    path = "/v2/futures/stop-order"
-    method = "POST"
-    query_params = {}
-    is_long = side == "sell"  # For long positions, SL/TP are sell orders
-    trigger_direction = "lower" if is_long else "higher" if side == "buy" else "lower"
-    body_data = {
-        "market": market,
-        "market_type": "FUTURES",
-        "side": side,
-        "type": "market",
-        "amount": str(round(amount, get_market_info(market))),
-        "trigger_price": str(round(trigger_price, 2)),
-        "trigger_price_type": trigger_price_type,
-        "trigger_direction": trigger_direction
-    }
-    body_json = json.dumps(body_data, sort_keys=True, separators=(',', ':'))
-    signature, timestamp = sign(method, path, query_params, API_SECRET, body=body_json)
-    headers = {
-        "X-COINEX-KEY": API_KEY,
-        "X-COINEX-SIGN": signature,
-        "X-COINEX-TIMESTAMP": timestamp,
-        "Content-Type": "application/json"
-    }
-    url = BASE_URL + path
-    try:
-        response = requests.post(url, headers=headers, data=body_json, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        logging.debug(f"place_stop_order: response for {market}, side={side}, trigger_price={trigger_price}, trigger_direction={trigger_direction}: {data}")
-        if data.get("code") == 0:
-            return data
-        else:
-            logging.error(f"place_stop_order: API error for {market}: {data.get('message')}")
-            return {"code": -1, "message": data.get("message", "Unknown error")}
-    except Exception as e:
-        logging.error(f"place_stop_order: failed for {market}, side={side}, trigger_price={trigger_price}: {e}")
-        return {"code": -1, "message": str(e)}
-
-def get_trade_logs():
-    """
-    Fetch finished trade logs from CoinEx API.
-    Returns list of trade log entries.
-    """
-    path = "/v2/futures/order"
-    method = "GET"
-    query_params = {"market_type": "FUTURES", "status": "finished"}
-    params_str = '&'.join([f"{k}={query_params[k]}" for k in sorted(query_params)])
-    signature, timestamp = sign(method, path, query_params, API_SECRET)
-    headers = {
-        "X-COINEX-KEY": API_KEY,
-        "X-COINEX-SIGN": signature,
-        "X-COINEX-TIMESTAMP": timestamp,
-        "Content-Type": "application/json"
-    }
-    url = BASE_URL + path + "?" + params_str
-    try:
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        logging.debug(f"get_trade_logs: raw response={data}")
-        if data.get("code") == 0 and "data" in data:
-            trade_logs = []
-            for trade in data["data"]:
-                formatted_time = datetime.fromtimestamp(trade.get("created_at", 0) / 1000, tz=ZoneInfo("America/Edmonton")).strftime('%Y-%m-%d %H:%M:%S %Z')
-                trade_logs.append({
-                    "time": formatted_time,
-                    "symbol": trade.get("market"),
-                    "side": trade.get("side"),
-                    "size": trade.get("filled_amount"),
-                    "fill_price": trade.get("price"),
-                    "leverage": trade.get("leverage", "-"),
-                    "fees": trade.get("fee"),
-                    "pl": trade.get("realized_pnl"),
-                    "status": "finished",
-                })
-            return trade_logs
-        logging.error(f"get_trade_logs: invalid response: {data}")
-        return []
-    except Exception as e:
-        logging.error(f"get_trade_logs: error fetching trade logs: {e}")
-        return []
-
-def safe_usdt_balance(balance_data):
-    """
-    Extract USDT balance from balance_data.
-    Returns float balance or None on any error.
-    """
-    try:
-        logging.debug(f"safe_usdt_balance: input balance_data={balance_data}")
-        if not isinstance(balance_data, dict):
-            logging.error(f"safe_usdt_balance: invalid balance_data type: {type(balance_data)}")
-            return None
-        if balance_data.get('code') != 0:
-            logging.error(f"safe_usdt_balance: API error: {balance_data.get('message', 'Unknown error')}, full_response={balance_data}")
-            return None
-        data = balance_data.get("data")
-        if not isinstance(data, list):
-            logging.error(f"safe_usdt_balance: invalid data structure: {type(data)}, full_response={balance_data}")
-            return None
-        for asset in data:
-            if not isinstance(asset, dict):
-                logging.error(f"safe_usdt_balance: invalid asset type: {type(asset)}, asset={asset}")
-                continue
-            if asset.get("ccy") == "USDT":
-                balance = asset.get("available")
-                if balance is None:
-                    logging.error(f"safe_usdt_balance: USDT asset missing 'available' field: {asset}")
-                    return None
-                try:
-                    balance_float = float(balance)
-                    logging.debug(f"safe_usdt_balance: USDT balance={balance_float}")
-                    return balance_float
-                except (ValueError, TypeError) as e:
-                    logging.error(f"safe_usdt_balance: failed to convert balance '{balance}' to float: {e}, asset={asset}")
-                    return None
-        logging.warning(f"safe_usdt_balance: no USDT asset found, balance_data={balance_data}")
-        return None
-    except Exception as e:
-        logging.error(f"safe_usdt_balance: unexpected error: {e}, balance_data={balance_data}")
-        return None

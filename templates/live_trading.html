@@ -68,22 +68,11 @@
             background-color: #718096;
             border-color: #718096;
         }
-        .positive {
-            color: #28a745;
-        }
-        .negative {
-            color: #dc3545;
-        }
-        .neutral {
-            color: #e2e8f0;
-        }
-        a {
-            color: #f0b90b;
-        }
-        a:hover {
-            color: #d4a017;
-            text-decoration: underline;
-        }
+        .positive { color: #28a745; }
+        .negative { color: #dc3545; }
+        .neutral { color: #e2e8f0; }
+        a { color: #f0b90b; }
+        a:hover { color: #d4a017; text-decoration: underline; }
         table {
             width: 100%;
             border-collapse: collapse;
@@ -125,17 +114,18 @@
             <span>Live Trading</span>
         </div>
     </header>
+
     <div class="container">
         {% if session.get('settings_auth') %}
             <h2>Live Trading Settings</h2>
             {% if master_enabled %}
-                <div style="background:#144c28;color:#d3f9d8;border-radius:6px;padding:10px 16px;margin-bottom:20px;font-weight:bold;">
-                    <span>&#9989; Live Trading is <span style="text-decoration:underline">ENABLED</span> for all bots.</span>
-                </div>
+              <div style="background:#144c28;color:#d3f9d8;border-radius:6px;padding:10px 16px;margin-bottom:20px;font-weight:bold;">
+                <span>&#9989; Live Trading is <span style="text-decoration:underline">ENABLED</span> for all bots.</span>
+              </div>
             {% else %}
-                <div style="background:#4c1414;color:#ffd6d6;border-radius:6px;padding:10px 16px;margin-bottom:20px;font-weight:bold;">
-                    <span>&#10060; Live Trading is <span style="text-decoration:underline">DISABLED</span> for all bots.</span>
-                </div>
+              <div style="background:#4c1414;color:#ffd6d6;border-radius:6px;padding:10px 16px;margin-bottom:20px;font-weight:bold;">
+                <span>&#10060; Live Trading is <span style="text-decoration:underline">DISABLED</span> for all bots.</span>
+              </div>
             {% endif %}
             <p>Daily P/L: <span class="{{ 'positive' if daily_pl > 0 else 'negative' if daily_pl < 0 else 'neutral' }}">{{ daily_pl|round(2) }}%</span> | Balance: ${{ balance|round(2) }} | Kill Switch %: <span class="neutral">{{ kill_switch_pct|round(2) }}%</span></p>
             <form method="POST">
@@ -162,6 +152,7 @@
             <p>Please <a href="{{ url_for('settings_login', redirect_to='live_trading') }}">log in</a> to access live trading settings.</p>
             <p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
         {% endif %}
+
         <h2>Open Positions</h2>
         <table class="table table-striped">
             <thead>
@@ -174,7 +165,7 @@
                     <th>Margin</th>
                     <th>Pos. Size</th>
                     <th>P/L</th>
-                    <th>P/L %</th>
+		    <th>P/L %</th>
                     <th>Fees</th>
                 </tr>
             </thead>
@@ -182,6 +173,7 @@
                 {{ positions_html|safe }}
             </tbody>
         </table>
+
         <h2>Trade Log</h2>
         <ul class="nav nav-tabs">
             {% set today = now.strftime('%Y-%m-%d') %}
@@ -213,22 +205,19 @@
                             </tr>
                         </thead>
                         <tbody>
-                            {% for entry in trade_logs|reverse %}
+                            {% for entry in trade_logs %}
                                 {% if entry.time.startswith(date) %}
-                                    {% set profit = (entry['profit']|float if entry['profit'] is defined else (entry['entry_result']['data']['realized_pnl']|float if entry['entry_result'] is defined and entry['entry_result']['data'] is defined and entry['entry_result']['data']['realized_pnl'] is defined else 0)) %}
-                                    {% set vol = (entry['volume']|float if entry['volume'] is defined else 0) %}
-                                    {% set ent = (entry['entry']|float if entry['entry'] is defined else 0) %}
                                     <tr>
-                                        <td>{{ entry['time']|default('-') }}</td>
-                                        <td>{{ entry['symbol']|default('-') }}</td>
-                                        <td>{{ entry['action']|default('-') }}</td>
-                                        <td>{{ entry['reason']|default('-') }}</td>
-                                        <td>{{ entry['volume']|format_volume if entry['volume'] is defined else '-' }}</td>
-                                        <td>{{ entry['entry']|format_price if entry['entry'] is defined else '-' }}</td>
-                                        <td>{{ entry['exit']|format_price if entry['exit'] is defined else '-' }}</td>
+                                        <td>{{ entry['time'] }}</td>
+                                        <td>{{ entry['symbol'] }}</td>
+                                        <td>{{ entry['side'] }}</td>
+                                        <td>{{ entry['status']|default('Filled') }}</td>
+                                        <td>{{ entry['size']|format_volume }}</td>
+                                        <td>{{ entry['fill_price']|format_price }}</td>
+                                        <td>{{ entry['fill_price']|format_price }}</td>
                                         <td>{{ entry['leverage']|default('-') }}x</td>
-                                        <td class="{{ 'positive' if profit > 0 else 'negative' if profit < 0 else 'neutral' }}">{{ profit|format_profit }}</td>
-                                        <td>{{ (profit / (vol * ent) * 100)|round(2) if (vol * ent) else 0.0 }}%</td>
+                                        <td class="{{ 'positive' if (entry['pl']|float - entry['fee']|float) > 0 else 'negative' if (entry['pl']|float - entry['fee']|float) < 0 else 'neutral' }}">{{ (entry['pl']|float - entry['fee']|float)|format_profit }}</td>
+                                        <td>{{ ((entry['pl']|float - entry['fee']|float) / (entry['size']|float * entry['fill_price']|float) * 100)|round(2) if (entry['size']|float * entry['fill_price']|float) else 0.0 }}%</td>
                                         <td>{{ entry['bot']|default('-') }}</td>
                                     </tr>
                                 {% endif %}

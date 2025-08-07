@@ -33,9 +33,7 @@ def load_bot_settings(bot_id):
         "take_profit_pct": 3.0,
         "buy_hours": "00:00-23:59",
         "allocation_pct": 100,
-        "kill_switch_pct": 5.0,
-        "entry_order_type": "market",  # New: Default to market for entries
-        "exit_order_type": "market"   # New: Default to market for exits
+        "kill_switch_pct": 5.0
     }
     if not os.path.exists(settings_file):
         return default_settings
