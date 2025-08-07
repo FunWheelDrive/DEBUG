@@ -1,0 +1,53 @@
+nohup: ignoring input
+ * Serving Flask app 'main'
+ * Debug mode: on
+Exception in thread Thread-1 (paper_checker_loop):
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.11/threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/funwheeldrive/CoinBot3.0/main.py", line 190, in paper_checker_loop
+    check_paper_tp_sl()
+  File "/home/funwheeldrive/CoinBot3.0/main.py", line 47, in check_paper_tp_sl
+    total_pl = sum(float(p["size"]) * (prices.get(p["symbol"], p["entry_price"]) - p["entry_price"]) * (1 if p["side"] == "long" else -1) for p in positions.values())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/funwheeldrive/CoinBot3.0/main.py", line 47, in <genexpr>
+    total_pl = sum(float(p["size"]) * (prices.get(p["symbol"], p["entry_price"]) - p["entry_price"]) * (1 if p["side"] == "long" else -1) for p in positions.values())
+                                                  ~^^^^^^^^^^
+KeyError: 'symbol'
+Exception in thread Thread-2 (live_checker_loop):
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.11/threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/funwheeldrive/CoinBot3.0/main.py", line 202, in live_checker_loop
+    bot_balances = load_bot_balances()
+                   ^^^^^^^^^^^^^^^^^
+NameError: name 'load_bot_balances' is not defined. Did you mean: 'bot_balances'?
+Exception in thread Thread-1 (paper_checker_loop):
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.11/threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/funwheeldrive/CoinBot3.0/main.py", line 190, in paper_checker_loop
+    check_paper_tp_sl()
+  File "/home/funwheeldrive/CoinBot3.0/main.py", line 47, in check_paper_tp_sl
+    total_pl = sum(float(p["size"]) * (prices.get(p["symbol"], p["entry_price"]) - p["entry_price"]) * (1 if p["side"] == "long" else -1) for p in positions.values())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/funwheeldrive/CoinBot3.0/main.py", line 47, in <genexpr>
+    total_pl = sum(float(p["size"]) * (prices.get(p["symbol"], p["entry_price"]) - p["entry_price"]) * (1 if p["side"] == "long" else -1) for p in positions.values())
+                                                  ~^^^^^^^^^^
+KeyError: 'symbol'
+Exception in thread Thread-2 (live_checker_loop):
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.11/threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/funwheeldrive/CoinBot3.0/main.py", line 202, in live_checker_loop
+    bot_balances = load_bot_balances()
+                   ^^^^^^^^^^^^^^^^^
+NameError: name 'load_bot_balances' is not defined. Did you mean: 'bot_balances'?

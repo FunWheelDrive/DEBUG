@@ -1,0 +1,162 @@
+[
+  {
+    "time": "2025-08-02 00:15:03",
+    "symbol": "PEPEUSD",
+    "action": "sell",
+    "side": "flat",
+    "size": 0,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:20:04",
+    "symbol": "PEPEUSD",
+    "action": "sell",
+    "side": "flat",
+    "size": 0,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:20:07",
+    "symbol": "DOGEUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 1,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:20:23",
+    "symbol": "SOLUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 1,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:21:10",
+    "symbol": "ETHUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 1,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:25:03",
+    "symbol": "ADAUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 1,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:25:09",
+    "symbol": "SOLUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 2,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:26:35",
+    "symbol": "DOGEUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 2,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:30:09",
+    "symbol": "DOGEUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 3,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:30:12",
+    "symbol": "ADAUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 2,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:31:36",
+    "symbol": "PEPEUSD",
+    "action": "buy",
+    "side": "long",
+    "size": 1,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:38:07",
+    "symbol": "ADAUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 3,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:39:06",
+    "symbol": "SOLUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 3,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:40:07",
+    "symbol": "SOLUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 4,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:40:08",
+    "symbol": "ADAUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 4,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:40:16",
+    "symbol": "PEPEUSD",
+    "action": "buy",
+    "side": "long",
+    "size": 2,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:40:27",
+    "symbol": "ETHUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 2,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:45:54",
+    "symbol": "PEPEUSD",
+    "action": "buy",
+    "side": "long",
+    "size": 3,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 00:45:55",
+    "symbol": "DOGEUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 4,
+    "bot": "2.0"
+  },
+  {
+    "time": "2025-08-02 01:25:05",
+    "symbol": "SOLUSDT",
+    "action": "sell",
+    "side": "flat",
+    "size": 0,
+    "bot": "2.0"
+  }
+]

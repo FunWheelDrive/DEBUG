@@ -1,0 +1,1199 @@
+2025-08-06 20:18:10,563 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:18:10,564 INFO: Starting ensure_sl_tp_orders
+2025-08-06 20:18:10,571 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:10,574 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:10,574 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:10,576 INFO: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.7.7.3:5000
+2025-08-06 20:18:10,577 INFO: [33mPress CTRL+C to quit[0m
+2025-08-06 20:18:12,788 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:13,008 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:13,014 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:13,223 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:13,227 DEBUG: Open markets: set()
+2025-08-06 20:18:13,229 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:15,216 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:15,227 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:18:15,520 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:15,531 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:18:15,531 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:18:15,532 INFO: Cleaning orphan stop orders for BTCUSDT
+2025-08-06 20:18:15,538 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:17,587 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:17,593 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:19,633 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:19,637 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:19,639 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:21,681 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:21,690 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:21,691 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:22,698 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:22,798 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:24,718 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:24,724 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:24,998 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:25,230 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:26,873 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:26,877 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:26,879 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:27,304 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:27,310 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:29,001 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:29,010 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:29,011 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:29,011 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:29,011 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:29,473 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:29,482 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:18:30,017 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:32,331 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:32,338 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:34,373 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:34,377 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:34,379 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:35,005 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:36,504 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:36,513 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:36,514 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:36,514 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:37,005 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:39,489 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:41,515 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:18:41,517 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:41,816 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:41,822 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:43,595 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:43,599 DEBUG: Open markets: set()
+2025-08-06 20:18:43,601 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:43,653 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:43,657 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:18:45,772 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:45,782 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:18:45,783 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:18:45,783 INFO: Cleaning orphan stop orders for BTCUSDT
+2025-08-06 20:18:45,789 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:47,018 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:47,770 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:47,776 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:49,145 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:49,631 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:49,752 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:49,756 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:49,758 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:51,556 DEBUG: https://api.coinex.com:443 "GET /v2/assets/futures/balance HTTP/1.1" 200 178
+2025-08-06 20:18:51,565 DEBUG: get_futures_balance: raw response={'code': 0, 'data': [{'available': '106.32348973537248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '0', 'transferrable': '106.32348973537248683157', 'unrealized_pnl': '0'}], 'message': 'OK'}
+2025-08-06 20:18:51,566 DEBUG: safe_usdt_balance: raw balance=106.32348973537248683157, type=<class 'str'>
+2025-08-06 20:18:51,572 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:51,771 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:51,781 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:51,781 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:52,784 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:53,660 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:53,863 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:53,866 DEBUG: get_open_positions: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'has_next': False}}
+2025-08-06 20:18:53,987 INFO: 127.0.0.1 - - [06/Aug/2025 20:18:53] "GET /live_trading HTTP/1.1" 200 -
+2025-08-06 20:18:54,354 INFO: 127.0.0.1 - - [06/Aug/2025 20:18:54] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:18:54,762 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:54,768 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:55,471 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:18:55,478 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:56,024 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:56,897 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:56,901 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:56,904 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:57,421 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:18:57,432 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:18:58,279 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:18:58,287 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:58,979 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:18:58,983 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:18:58,983 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:58,983 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:58,983 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:18:59,152 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:18:59,985 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:00,255 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:19:00,258 DEBUG: check_and_trigger_kill_switch: bot_id=1.0, day_start=991.2789003809196, current_total_account_balance=988.1534446832122, daily_pl=-0.31529529141660784
+2025-08-06 20:19:00,261 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:01,227 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:01,999 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:19:02,045 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:19:02,046 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:19:02,120 INFO: 127.0.0.1 - - [06/Aug/2025 20:19:02] "GET /dashboard HTTP/1.1" 200 -
+2025-08-06 20:19:02,273 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:02,279 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:02,700 INFO: 127.0.0.1 - - [06/Aug/2025 20:19:02] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:19:04,343 DEBUG: check_and_trigger_kill_switch: bot_id=2.0, day_start=1005.2187321389605, current_total_account_balance=1007.1904339673399, daily_pl=0.19614654655150787
+2025-08-06 20:19:04,345 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:04,369 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:04,373 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:04,375 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:06,039 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:19:06,085 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:19:06,085 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:19:06,107 INFO: 127.0.0.1 - - [06/Aug/2025 20:19:06] "GET /dashboard?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:19:06,254 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:06,258 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:06,259 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:06,259 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:06,700 INFO: 127.0.0.1 - - [06/Aug/2025 20:19:06] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:19:07,435 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:09,550 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:09,556 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:09,987 INFO: 127.0.0.1 - - [06/Aug/2025 20:19:09] "GET /settings?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:19:11,234 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:11,259 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:19:11,262 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:11,606 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:11,610 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:19:13,273 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:13,490 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:13,499 DEBUG: Open markets: set()
+2025-08-06 20:19:13,505 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:15,503 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:15,506 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:19:15,507 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:19:15,507 INFO: Cleaning orphan stop orders for BTCUSDT
+2025-08-06 20:19:15,509 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:17,892 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:17,898 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:19,943 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:19,953 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:19,959 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:21,613 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:21,991 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:21,994 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:21,995 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:22,228 INFO: 127.0.0.1 - - [06/Aug/2025 20:19:22] "[32mPOST /settings?bot=2.0 HTTP/1.1[0m" 302 -
+2025-08-06 20:19:22,448 DEBUG: check_and_trigger_kill_switch: bot_id=2.0, day_start=1005.2187321389605, current_total_account_balance=1007.1904339673399, daily_pl=0.19614654655150787
+2025-08-06 20:19:22,450 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:22,997 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:23,285 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:23,892 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:23,898 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:24,322 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:19:24,367 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:19:24,368 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:19:24,390 INFO: 127.0.0.1 - - [06/Aug/2025 20:19:24] "GET /dashboard?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:19:24,801 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:24,807 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:24,831 INFO: 127.0.0.1 - - [06/Aug/2025 20:19:24] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:19:25,390 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:25,871 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:25,881 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:19:27,034 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:27,044 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:27,050 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:29,465 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:29,469 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:29,470 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:29,470 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:29,470 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:30,472 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:32,584 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:32,590 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:34,628 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:34,632 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:34,634 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:35,396 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:35,884 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:36,666 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:36,671 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:36,671 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:36,671 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:37,532 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:37,965 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:37,971 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:40,300 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:40,304 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:19:41,671 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:19:41,674 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:43,831 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:43,840 DEBUG: Open markets: set()
+2025-08-06 20:19:43,846 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:46,060 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:46,063 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:19:46,064 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:19:46,064 INFO: Cleaning orphan stop orders for BTCUSDT
+2025-08-06 20:19:46,066 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:47,538 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:48,107 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:48,113 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:49,579 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:50,228 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:50,237 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:50,243 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:50,308 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:52,763 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:52,765 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:19:52,768 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:52,774 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:19:52,774 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:53,776 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:54,793 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:54,797 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:19:56,179 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:19:56,194 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:58,311 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:19:58,315 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:19:58,317 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:19:59,592 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:00,409 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:00,413 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:00,414 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:00,414 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:00,414 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:01,416 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:01,780 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:03,815 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:03,822 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:04,799 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:06,123 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:06,126 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:06,129 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:07,151 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:07,166 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:08,379 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:08,383 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:08,384 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:08,384 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:09,804 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:09,808 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:20:11,786 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:13,384 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:20:13,390 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:13,939 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:15,378 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:15,382 DEBUG: Open markets: set()
+2025-08-06 20:20:15,384 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:17,446 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:17,450 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:20:17,451 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:20:17,451 INFO: Cleaning orphan stop orders for BTCUSDT
+2025-08-06 20:20:17,453 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:19,491 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:19,506 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:19,814 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:21,548 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:21,552 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:21,554 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:22,240 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:22,246 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:23,946 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:24,005 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:24,009 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:24,009 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:24,794 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:24,798 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:20:25,013 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:26,276 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:26,991 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:26,997 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:29,002 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:29,006 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:29,008 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:31,063 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:31,073 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:31,074 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:31,074 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:31,074 ERROR: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:32,080 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:34,418 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:34,424 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:34,801 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:36,285 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:36,543 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:36,547 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:36,549 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:36,974 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:36,980 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:38,585 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:38,588 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 160
+2025-08-06 20:20:38,606 DEBUG: cancel_specific_stop_orders: canceled order None for BTCUSDT: {'code': 4004, 'data': {'StopID': "Key: 'CancelStopOrderReq.StopID' Error:Field validation for 'StopID' failed on the 'required' tag"}, 'message': 'invalid argument'}
+2025-08-06 20:20:38,607 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:38,607 ERROR: Retry: Failed to cancel specific stop order for BTCUSDT: invalid argument
+2025-08-06 20:20:39,016 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:39,025 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:20:42,100 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:20:42,101 INFO: Starting ensure_sl_tp_orders
+2025-08-06 20:20:42,108 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:42,111 INFO: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.7.7.3:5000
+2025-08-06 20:20:42,112 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:42,113 INFO: [33mPress CTRL+C to quit[0m
+2025-08-06 20:20:42,114 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:44,043 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:44,049 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:44,258 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:44,473 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:44,477 DEBUG: Open markets: set()
+2025-08-06 20:20:44,479 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:46,110 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:46,121 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:20:46,848 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:46,858 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179669775983, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532471026, 'updated_at': 1754532471026, 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179669772222, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754532466703, 'updated_at': 1754532466703, 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:20:46,858 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:20:46,859 INFO: Cleaning orphan stop orders for BTCUSDT
+2025-08-06 20:20:46,865 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:48,844 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 651
+2025-08-06 20:20:48,850 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:51,271 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 319
+2025-08-06 20:20:51,275 DEBUG: cancel_specific_stop_orders: canceled stop_id 179669775983 for BTCUSDT: {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754532471026, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'price': '0', 'side': 'sell', 'stop_id': 179669775983, 'trigger_direction': 'lower', 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'type': 'market', 'updated_at': 1754533250895}, 'message': 'OK'}
+2025-08-06 20:20:51,278 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:53,319 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 320
+2025-08-06 20:20:53,329 DEBUG: cancel_specific_stop_orders: canceled stop_id 179669772222 for BTCUSDT: {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754532466703, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'price': '0', 'side': 'sell', 'stop_id': 179669772222, 'trigger_direction': 'higher', 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'type': 'market', 'updated_at': 1754533253000}, 'message': 'OK'}
+2025-08-06 20:20:53,330 INFO: Successfully canceled specific stop order for BTCUSDT: {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754532471026, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'price': '0', 'side': 'sell', 'stop_id': 179669775983, 'trigger_direction': 'lower', 'trigger_price': '117905.36', 'trigger_price_type': 'mark_price', 'type': 'market', 'updated_at': 1754533250895}, 'message': 'OK'}
+2025-08-06 20:20:53,330 INFO: Successfully canceled specific stop order for BTCUSDT: {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754532466703, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'price': '0', 'side': 'sell', 'stop_id': 179669772222, 'trigger_direction': 'higher', 'trigger_price': '113879.32', 'trigger_price_type': 'mark_price', 'type': 'market', 'updated_at': 1754533253000}, 'message': 'OK'}
+2025-08-06 20:20:54,269 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:56,125 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:56,236 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:58,073 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:20:58,079 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:20:58,331 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:20:58,333 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:00,073 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:00,083 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:00,287 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:00,297 DEBUG: Open markets: set()
+2025-08-06 20:21:00,303 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:02,403 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:02,407 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:02,407 DEBUG: Pending stop order markets: set()
+2025-08-06 20:21:06,247 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:07,408 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:21:07,412 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:08,376 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:09,776 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:09,780 DEBUG: Open markets: set()
+2025-08-06 20:21:09,782 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:10,086 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:11,702 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:11,706 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:11,706 DEBUG: Pending stop order markets: set()
+2025-08-06 20:21:12,394 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:12,409 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:14,472 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:14,476 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:16,706 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:21:16,709 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:17,511 INFO: 127.0.0.1 - - [06/Aug/2025 20:21:17] "GET /settings?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:21:18,387 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:18,689 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:18,698 DEBUG: Open markets: set()
+2025-08-06 20:21:18,704 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:20,552 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:20,767 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:20,771 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:20,771 DEBUG: Pending stop order markets: set()
+2025-08-06 20:21:24,005 INFO: 127.0.0.1 - - [06/Aug/2025 20:21:24] "[32mPOST /settings?bot=2.0 HTTP/1.1[0m" 302 -
+2025-08-06 20:21:24,219 DEBUG: check_and_trigger_kill_switch: bot_id=2.0, day_start=1005.2187321389605, current_total_account_balance=1007.1904339673399, daily_pl=0.19614654655150787
+2025-08-06 20:21:24,224 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:24,482 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:25,772 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:21:25,774 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:26,367 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:21:26,413 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:21:26,413 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:21:26,490 INFO: 127.0.0.1 - - [06/Aug/2025 20:21:26] "GET /dashboard?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:21:26,582 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:26,588 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:26,929 INFO: 127.0.0.1 - - [06/Aug/2025 20:21:26] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:21:27,690 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:27,694 DEBUG: Open markets: set()
+2025-08-06 20:21:27,697 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:28,896 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:28,900 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:30,238 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:30,248 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:30,249 DEBUG: Pending stop order markets: set()
+2025-08-06 20:21:30,563 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:32,701 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:35,249 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:21:35,254 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:37,384 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:37,392 DEBUG: Open markets: set()
+2025-08-06 20:21:37,398 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:38,903 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:39,376 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:39,380 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:39,381 DEBUG: Pending stop order markets: set()
+2025-08-06 20:21:40,727 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:40,740 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:42,708 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:42,788 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:42,792 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:44,120 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:44,381 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:21:44,383 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:44,665 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:46,336 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:46,342 DEBUG: Open markets: set()
+2025-08-06 20:21:46,345 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:46,551 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:21:46,563 INFO: handle_live_webhook: processing action=buy, symbol=BTCUSDT, bot_id=2.0
+2025-08-06 20:21:46,566 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:48,395 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:48,399 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:48,400 DEBUG: Pending stop order markets: set()
+2025-08-06 20:21:48,613 DEBUG: https://api.coinex.com:443 "GET /v2/assets/futures/balance HTTP/1.1" 200 178
+2025-08-06 20:21:48,622 DEBUG: get_futures_balance: raw response={'code': 0, 'data': [{'available': '106.32348973537248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '0', 'transferrable': '106.32348973537248683157', 'unrealized_pnl': '0'}], 'message': 'OK'}
+2025-08-06 20:21:48,623 DEBUG: safe_usdt_balance: input balance_data={'code': 0, 'data': [{'available': '106.32348973537248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '0', 'transferrable': '106.32348973537248683157', 'unrealized_pnl': '0'}], 'message': 'OK'}
+2025-08-06 20:21:48,623 DEBUG: safe_usdt_balance: USDT balance=106.32348973537249
+2025-08-06 20:21:48,629 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:50,766 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:21:50,772 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:52,794 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:52,820 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:21:52,823 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:21:52,827 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:53,400 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:21:53,402 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:54,522 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:54,538 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:54,676 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:54,698 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:54,712 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:55,465 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:55,469 DEBUG: Open markets: set()
+2025-08-06 20:21:55,472 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:56,487 DEBUG: https://api.coinex.com:443 "POST /v2/futures/order HTTP/1.1" 200 449
+2025-08-06 20:21:56,491 WARNING: Partial fill for BTCUSDT: requested 0.000232, filled 0.0
+2025-08-06 20:21:56,494 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:21:56,563 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:21:56,931 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:56,935 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:57,425 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:21:57,429 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:21:57,429 DEBUG: Pending stop order markets: set()
+2025-08-06 20:21:58,606 DEBUG: https://api.coinex.com:443 "POST /v2/futures/stop-order HTTP/1.1" 200 52
+2025-08-06 20:21:58,612 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:00,627 DEBUG: https://api.coinex.com:443 "POST /v2/futures/stop-order HTTP/1.1" 200 52
+2025-08-06 20:22:00,713 INFO: Live webhook processed for bot 2.0: action=buy, symbol=BTCUSDT, result={'time': '2025-08-06 20:22:00 MDT', 'action': 'buy', 'symbol': 'BTCUSDT', 'status': 'live_sent', 'volume': 0.0, 'leverage': 5, 'entry_result': {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754533316240, 'fee': '0', 'fee_ccy': 'USDT', 'filled_amount': '0', 'filled_value': '0', 'last_filled_amount': '0', 'last_filled_price': '0', 'maker_fee_rate': '0.0003', 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'order_id': 179670282718, 'price': '114787.47', 'realized_pnl': '0', 'side': 'buy', 'taker_fee_rate': '0.0005', 'type': 'limit', 'unfilled_amount': '0.0002', 'updated_at': 1754533316240}, 'message': 'OK'}, 'take_profit': {'code': 3001, 'data': {}, 'message': 'invalid argument'}, 'stop_loss': {'code': 3001, 'data': {}, 'message': 'invalid argument'}, 'tp_price': 117657.16, 'sl_price': 113639.6, 'bot': 'Coinbot 2.0', 'pnl': 0.0, 'margin': 5.316174486768625, 'entry': 0.0, 'exit': 0.0, 'profit': 0.0, 'side': 'Long'}
+2025-08-06 20:22:00,714 INFO: Webhook processed for bot 2.0: action=buy, symbol=BTCUSDT, result={'paper_trade': {'time': '2025-08-06 20:21:46 MDT', 'symbol': 'BTCUSDT', 'action': 'buy', 'volume': 0.0021935983822261697, 'entry': 114787.47, 'exit': None, 'leverage': 5, 'profit': None, 'profit_pct': None, 'reason': 'Open', 'bot': 'Coinbot 2.0', 'fee': 0.12589880424591748, 'side': 'Long'}, 'live_trade': {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754533316240, 'fee': '0', 'fee_ccy': 'USDT', 'filled_amount': '0', 'filled_value': '0', 'last_filled_amount': '0', 'last_filled_price': '0', 'maker_fee_rate': '0.0003', 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'order_id': 179670282718, 'price': '114787.47', 'realized_pnl': '0', 'side': 'buy', 'taker_fee_rate': '0.0005', 'type': 'limit', 'unfilled_amount': '0.0002', 'updated_at': 1754533316240}, 'message': 'OK'}, 'positions': {'BTCUSDT': {'side': 'long', 'size': 0.0021935983822261697, 'entry_price': 114787.47, 'leverage': 5, 'margin': 50.359521698367, 'open_count': 1, 'take_profit_price': 117657.15675, 'stop_loss_price': 113639.5953}}}
+2025-08-06 20:22:00,716 INFO: 127.0.0.1 - - [06/Aug/2025 20:22:00] "POST /webhook/2.0 HTTP/1.1" 200 -
+2025-08-06 20:22:02,429 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:22:02,432 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:04,401 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:04,405 DEBUG: Open markets: set()
+2025-08-06 20:22:04,407 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:06,459 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:06,468 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:06,469 DEBUG: Pending stop order markets: set()
+2025-08-06 20:22:06,573 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:06,941 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:08,477 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:08,481 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:08,487 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:10,658 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:10,662 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:11,469 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:22:11,471 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:13,580 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:13,589 DEBUG: Open markets: set()
+2025-08-06 20:22:13,595 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:13,720 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:15,608 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:15,612 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:15,612 DEBUG: Pending stop order markets: set()
+2025-08-06 20:22:15,824 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=PEPEUSDT HTTP/1.1" 200 397
+2025-08-06 20:22:15,829 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:22:15,829 INFO: Webhook processed for bot 1.0: action=sell, symbol=PEPEUSDT, result={'paper_trade': None, 'live_trade': None, 'positions': None}
+2025-08-06 20:22:15,830 INFO: 127.0.0.1 - - [06/Aug/2025 20:22:15] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:22:18,489 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:20,613 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:22:20,619 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:20,668 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:20,863 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:22,931 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:22,931 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:22,935 DEBUG: Open markets: set()
+2025-08-06 20:22:22,942 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:22,943 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:25,072 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:25,073 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:25,076 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:25,080 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:25,080 DEBUG: Pending stop order markets: set()
+2025-08-06 20:22:30,080 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:22:30,086 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:30,877 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:32,243 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:32,247 DEBUG: Open markets: set()
+2025-08-06 20:22:32,250 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:32,674 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:34,257 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:34,261 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:34,261 DEBUG: Pending stop order markets: set()
+2025-08-06 20:22:35,082 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:37,194 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:22:37,209 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:39,246 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:39,249 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:39,261 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:22:39,264 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:41,302 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:22:41,306 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:22:41,308 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:42,681 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:43,346 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:43,358 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:43,358 DEBUG: Pending stop order markets: set()
+2025-08-06 20:22:44,881 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:22:48,359 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:22:48,364 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:49,252 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:50,574 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:22:50,578 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:22:50,580 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:51,058 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:22:51,065 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:52,532 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:52,536 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:52,536 DEBUG: Pending stop order markets: set()
+2025-08-06 20:22:52,818 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:22:52,822 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:22:52,825 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:54,892 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:55,352 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:22:55,360 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:22:55,368 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:57,218 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:22:57,536 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:22:57,539 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:57,660 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:22:57,664 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:22:57,666 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:59,415 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:22:59,419 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:22:59,421 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:22:59,630 DEBUG: https://api.coinex.com:443 "POST /v2/futures/stop-order HTTP/1.1" 200 57
+2025-08-06 20:22:59,634 DEBUG: place_stop_order: response for BTCUSDT, side=sell, trigger_price=113639.6, trigger_direction=lower: {'code': 0, 'data': {'stop_id': 179670319113}, 'message': 'OK'}
+2025-08-06 20:22:59,634 INFO: Placed stop-loss order for BTCUSDT at 113639.6
+2025-08-06 20:22:59,637 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:01,421 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 363
+2025-08-06 20:23:01,430 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 1, 'has_next': False}}
+2025-08-06 20:23:01,431 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:23:01,636 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:23:01,644 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:23:01,651 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:03,788 DEBUG: https://api.coinex.com:443 "POST /v2/futures/stop-order HTTP/1.1" 200 57
+2025-08-06 20:23:03,792 DEBUG: place_stop_order: response for BTCUSDT, side=sell, trigger_price=117657.16, trigger_direction=lower: {'code': 0, 'data': {'stop_id': 179670322170}, 'message': 'OK'}
+2025-08-06 20:23:03,792 INFO: Placed take-profit order for BTCUSDT at 117657.16
+2025-08-06 20:23:06,431 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:23:06,434 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:07,229 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:08,470 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 852
+2025-08-06 20:23:08,474 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:23:08,476 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:09,179 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 852
+2025-08-06 20:23:10,483 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:10,487 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:10,487 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:23:13,824 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:15,487 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:23:15,489 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:15,950 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 852
+2025-08-06 20:23:15,956 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:17,633 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 852
+2025-08-06 20:23:17,637 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:23:17,641 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:18,347 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:18,351 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:18,355 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:19,186 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:19,681 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:19,691 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:19,692 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:23:20,141 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:23:20,145 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:23:21,433 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:24,692 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:23:24,694 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:26,865 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:26,869 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:23:26,872 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:28,904 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:28,908 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:28,909 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:23:30,148 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:31,440 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:32,323 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:32,330 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:33,775 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:33,909 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:23:33,911 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:34,207 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:34,210 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:34,214 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:36,196 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:36,206 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:23:36,212 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:36,413 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:23:36,421 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:23:38,428 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:38,432 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:38,432 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:23:43,432 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:23:43,441 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:43,785 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:45,740 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:45,743 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:23:45,746 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:46,061 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:46,426 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:48,040 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:48,044 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:48,044 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:23:48,559 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:48,565 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:50,740 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:50,744 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:50,748 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:52,809 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:23:52,812 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:23:53,045 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:23:53,047 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:54,928 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:23:54,931 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:23:54,934 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:56,068 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:23:56,939 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:23:56,943 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:23:56,943 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:23:58,322 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:01,944 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:24:01,950 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:02,816 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:04,180 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:04,183 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:24:04,186 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:04,611 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:04,618 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:06,095 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:06,099 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:06,099 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:24:06,795 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:06,799 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:06,803 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:08,329 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:09,313 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:24:09,316 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:24:09,983 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:11,099 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:24:11,102 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:13,253 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:13,263 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:24:13,269 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:15,307 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:15,311 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:15,311 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:24:19,323 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:19,991 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:20,312 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:24:20,314 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:21,502 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:21,508 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:22,190 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:22,621 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:22,625 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:24:22,627 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:23,717 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:23,721 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:23,724 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:25,061 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:25,071 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:25,072 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:24:26,225 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:24:26,233 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:24:30,072 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:24:30,078 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:32,197 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:32,266 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:32,270 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:24:32,272 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:34,019 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:34,238 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:34,242 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:34,242 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:24:36,241 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:38,381 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:38,387 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:39,242 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:24:39,245 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:39,654 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:40,431 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:40,435 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:40,439 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:41,234 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:41,238 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:24:41,240 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:41,425 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:24:41,435 INFO: handle_live_webhook: processing action=sell, symbol=BTCUSDT, bot_id=2.0
+2025-08-06 20:24:41,437 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:42,596 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:24:42,599 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:24:43,249 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:43,253 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:43,253 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:24:43,680 DEBUG: https://api.coinex.com:443 "GET /v2/assets/futures/balance HTTP/1.1" 200 194
+2025-08-06 20:24:43,684 DEBUG: get_futures_balance: raw response={'code': 0, 'data': [{'available': '101.72510368717248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '4.5914988', 'transferrable': '101.72510368717248683157', 'unrealized_pnl': '-0.000202'}], 'message': 'OK'}
+2025-08-06 20:24:43,684 DEBUG: safe_usdt_balance: input balance_data={'code': 0, 'data': [{'available': '101.72510368717248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '4.5914988', 'transferrable': '101.72510368717248683157', 'unrealized_pnl': '-0.000202'}], 'message': 'OK'}
+2025-08-06 20:24:43,684 DEBUG: safe_usdt_balance: USDT balance=101.72510368717249
+2025-08-06 20:24:43,687 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:44,026 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:46,106 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:46,112 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:46,322 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:48,254 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:24:48,260 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:48,474 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-all-stop-order HTTP/1.1" 404 207
+2025-08-06 20:24:48,482 ERROR: cancel_all_stop_orders: attempt 1 failed for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/futures/cancel-all-stop-order
+2025-08-06 20:24:49,486 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:50,315 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:50,319 DEBUG: Open markets: {'BTCUSDT'}
+2025-08-06 20:24:50,321 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:51,607 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-all-stop-order HTTP/1.1" 404 207
+2025-08-06 20:24:51,610 ERROR: cancel_all_stop_orders: attempt 2 failed for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/futures/cancel-all-stop-order
+2025-08-06 20:24:52,200 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:52,204 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:52,204 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:24:52,602 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:52,614 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:54,433 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 849
+2025-08-06 20:24:54,448 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:54,648 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-all-stop-order HTTP/1.1" 404 207
+2025-08-06 20:24:54,656 ERROR: cancel_all_stop_orders: attempt 3 failed for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/futures/cancel-all-stop-order
+2025-08-06 20:24:54,664 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:56,329 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:56,336 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:56,528 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:24:56,532 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:24:56,536 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:56,745 DEBUG: https://api.coinex.com:443 "POST /v2/futures/order HTTP/1.1" 200 476
+2025-08-06 20:24:56,750 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:57,205 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:24:57,207 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:58,150 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:24:58,240 DEBUG: https://api.coinex.com:443 "GET /v2/assets/futures/balance HTTP/1.1" 200 178
+2025-08-06 20:24:58,244 DEBUG: get_futures_balance: raw response={'code': 0, 'data': [{'available': '106.30331864317248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '0', 'transferrable': '106.30331864317248683157', 'unrealized_pnl': '0'}], 'message': 'OK'}
+2025-08-06 20:24:58,244 DEBUG: safe_usdt_balance: raw balance=106.30331864317248683157, type=<class 'str'>
+2025-08-06 20:24:58,247 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:24:58,461 DEBUG: https://api.coinex.com:443 "GET /v2/market/detail?market=BTCUSDT HTTP/1.1" 404 207
+2025-08-06 20:24:58,464 ERROR: get_market_info: error for BTCUSDT: 404 Client Error: Not Found for url: https://api.coinex.com/v2/market/detail?market=BTCUSDT
+2025-08-06 20:24:58,681 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:24:58,711 INFO: Live webhook processed for bot 2.0: action=sell, symbol=BTCUSDT, result={'time': '2025-08-06 20:24:58 MDT', 'action': 'sell', 'symbol': 'BTCUSDT', 'status': 'live_sent', 'volume': 0.0002, 'leverage': '5', 'entry_result': {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754533496364, 'fee': '0.01147784', 'fee_ccy': 'USDT', 'filled_amount': '0.0002', 'filled_value': '22.955688', 'last_filled_amount': '0.0001', 'last_filled_price': '114778.44', 'maker_fee_rate': '0', 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'order_id': 179670377072, 'price': '0', 'realized_pnl': '-0.001806', 'side': 'sell', 'taker_fee_rate': '0.0005', 'type': 'market', 'unfilled_amount': '0', 'updated_at': 1754533496365}, 'message': 'OK'}, 'take_profit': None, 'stop_loss': None, 'tp_price': 117657.16, 'sl_price': 113639.6, 'bot': 'Coinbot 2.0', 'pnl': -0.001806, 'margin': 4.5914988, 'entry': 114787.47, 'exit': 114778.44, 'profit': -0.01328384, 'side': 'Long'}
+2025-08-06 20:24:58,711 INFO: Webhook processed for bot 2.0: action=sell, symbol=BTCUSDT, result={'paper_trade': {'time': '2025-08-06 20:24:41 MDT', 'symbol': 'BTCUSDT', 'action': 'sell', 'volume': 0.0021935983822261697, 'entry': 114787.47, 'exit': 114793.54, 'leverage': 5, 'profit': -0.1125903196369113, 'profit_pct': -0.04471461040129865, 'reason': 'TradingView Signal', 'bot': 'Coinbot 2.0', 'fee': 0.12590546181700754, 'side': 'Long'}, 'live_trade': {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754533496364, 'fee': '0.01147784', 'fee_ccy': 'USDT', 'filled_amount': '0.0002', 'filled_value': '22.955688', 'last_filled_amount': '0.0001', 'last_filled_price': '114778.44', 'maker_fee_rate': '0', 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'order_id': 179670377072, 'price': '0', 'realized_pnl': '-0.001806', 'side': 'sell', 'taker_fee_rate': '0.0005', 'type': 'market', 'unfilled_amount': '0', 'updated_at': 1754533496365}, 'message': 'OK'}, 'positions': {}}
+2025-08-06 20:24:58,712 INFO: 127.0.0.1 - - [06/Aug/2025 20:24:58] "POST /webhook/2.0 HTTP/1.1" 200 -
+2025-08-06 20:24:58,896 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:24:58,901 DEBUG: Open markets: set()
+2025-08-06 20:24:58,904 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:00,530 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:00,540 DEBUG: get_open_positions: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'has_next': False}}
+2025-08-06 20:25:00,717 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:00] "GET /live_trading HTTP/1.1" 200 -
+2025-08-06 20:25:00,745 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:25:00,749 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [{'stop_id': 179670322170, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533383468, 'updated_at': 1754533383468, 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'trigger_direction': 'lower'}, {'stop_id': 179670319113, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'side': 'sell', 'type': 'market', 'amount': '0.0002', 'price': '0', 'client_id': '', 'created_at': 1754533379418, 'updated_at': 1754533379418, 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'trigger_direction': 'higher'}], 'message': 'OK', 'pagination': {'total': 2, 'has_next': False}}
+2025-08-06 20:25:00,750 DEBUG: Pending stop order markets: {'BTCUSDT'}
+2025-08-06 20:25:00,750 INFO: Cleaning orphan stop orders for BTCUSDT
+2025-08-06 20:25:00,752 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:01,481 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:01] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:25:01,783 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:01,830 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:02,823 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market=BTCUSDT&market_type=FUTURES HTTP/1.1" 200 650
+2025-08-06 20:25:02,829 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:03,421 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:03,903 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=ETHUSDT HTTP/1.1" 200 390
+2025-08-06 20:25:03,907 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:25:03,907 INFO: Webhook processed for bot 1.0: action=sell, symbol=ETHUSDT, result={'paper_trade': None, 'live_trade': None, 'positions': None}
+2025-08-06 20:25:03,908 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:03] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:25:04,118 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:25:04,127 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:25:04,127 INFO: Webhook processed for bot 1.0: action=sell, symbol=BTCUSDT, result={'paper_trade': {'time': '2025-08-06 20:25:04 MDT', 'symbol': 'BTCUSDT', 'action': 'sell', 'volume': 0.00215032105962472, 'entry': 114918.88, 'exit': 114770.17, 'leverage': 5, 'profit': -0.44317060156066046, 'profit_pct': -0.17933962200119458, 'reason': 'TradingView Signal', 'bot': 'Coinbot 1.0', 'fee': 0.12339635678385462, 'side': 'Long'}, 'live_trade': None, 'positions': {}}
+2025-08-06 20:25:04,128 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:04] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:25:05,206 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 319
+2025-08-06 20:25:05,210 DEBUG: cancel_specific_stop_orders: canceled stop_id 179670322170 for BTCUSDT: {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754533383468, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'price': '0', 'side': 'sell', 'stop_id': 179670322170, 'trigger_direction': 'lower', 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'type': 'market', 'updated_at': 1754533504877}, 'message': 'OK'}
+2025-08-06 20:25:05,212 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:05,422 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=DOGEUSDT HTTP/1.1" 200 393
+2025-08-06 20:25:05,427 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:25:05,427 INFO: Webhook processed for bot 1.0: action=sell, symbol=DOGEUSDT, result={'paper_trade': None, 'live_trade': None, 'positions': None}
+2025-08-06 20:25:05,428 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:05] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:25:05,647 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:07,596 DEBUG: https://api.coinex.com:443 "POST /v2/futures/cancel-stop-order HTTP/1.1" 200 319
+2025-08-06 20:25:07,600 DEBUG: cancel_specific_stop_orders: canceled stop_id 179670319113 for BTCUSDT: {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754533379418, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'price': '0', 'side': 'sell', 'stop_id': 179670319113, 'trigger_direction': 'higher', 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'type': 'market', 'updated_at': 1754533507274}, 'message': 'OK'}
+2025-08-06 20:25:07,600 INFO: Successfully canceled specific stop order for BTCUSDT: {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754533383468, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'price': '0', 'side': 'sell', 'stop_id': 179670322170, 'trigger_direction': 'lower', 'trigger_price': '117657.16', 'trigger_price_type': 'mark_price', 'type': 'market', 'updated_at': 1754533504877}, 'message': 'OK'}
+2025-08-06 20:25:07,600 INFO: Successfully canceled specific stop order for BTCUSDT: {'code': 0, 'data': {'amount': '0.0002', 'client_id': '', 'created_at': 1754533379418, 'market': 'BTCUSDT', 'market_type': 'FUTURES', 'price': '0', 'side': 'sell', 'stop_id': 179670319113, 'trigger_direction': 'higher', 'trigger_price': '113639.6', 'trigger_price_type': 'mark_price', 'type': 'market', 'updated_at': 1754533507274}, 'message': 'OK'}
+2025-08-06 20:25:08,027 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=DOTUSDT HTTP/1.1" 200 389
+2025-08-06 20:25:08,031 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:25:08,031 INFO: Webhook processed for bot 1.0: action=sell, symbol=DOTUSDT, result={'paper_trade': None, 'live_trade': None, 'positions': None}
+2025-08-06 20:25:08,032 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:08] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:25:08,188 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:08,468 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:10,413 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:10,843 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:10,849 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:11,126 DEBUG: check_and_trigger_kill_switch: bot_id=1.0, day_start=991.2789003809196, current_total_account_balance=987.8832244044772, daily_pl=-0.3425550543986665
+2025-08-06 20:25:11,132 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:12,600 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:25:12,603 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:13,154 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:13,157 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:13,369 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:25:13,415 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:25:13,415 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:25:13,434 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:13] "GET /dashboard HTTP/1.1" 200 -
+2025-08-06 20:25:14,121 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:14] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:25:14,770 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:14,774 DEBUG: Open markets: set()
+2025-08-06 20:25:14,776 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:16,306 DEBUG: check_and_trigger_kill_switch: bot_id=2.0, day_start=1005.2187321389605, current_total_account_balance=1006.9519448434571, daily_pl=0.17242144909184054
+2025-08-06 20:25:16,309 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:16,816 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:16,820 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:16,820 DEBUG: Pending stop order markets: set()
+2025-08-06 20:25:18,325 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:25:18,371 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:25:18,371 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:25:18,394 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:18] "GET /dashboard?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:25:19,130 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:19] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:25:20,419 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:21,820 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:25:21,826 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:22,495 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:23,160 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:23,991 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:23,995 DEBUG: Open markets: set()
+2025-08-06 20:25:23,997 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:25,360 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:25,366 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:26,293 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:26,297 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:26,297 DEBUG: Pending stop order markets: set()
+2025-08-06 20:25:27,148 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:27] "GET /settings?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:25:27,676 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:27,686 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:31,298 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:25:31,304 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:32,510 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:33,688 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:33,692 DEBUG: Open markets: set()
+2025-08-06 20:25:33,694 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:34,100 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:34] "[32mPOST /settings?bot=2.0 HTTP/1.1[0m" 302 -
+2025-08-06 20:25:34,312 DEBUG: check_and_trigger_kill_switch: bot_id=2.0, day_start=1005.2187321389605, current_total_account_balance=1006.9519448434571, daily_pl=0.17242144909184054
+2025-08-06 20:25:34,314 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:34,548 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:35,680 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:35,684 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:35,684 DEBUG: Pending stop order markets: set()
+2025-08-06 20:25:36,110 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:25:36,156 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:25:36,156 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:25:36,179 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:36] "GET /dashboard?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:25:36,731 INFO: 127.0.0.1 - - [06/Aug/2025 20:25:36] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:25:37,693 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:39,803 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:39,809 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:40,684 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:25:40,687 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:41,742 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:41,746 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:43,025 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:43,029 DEBUG: Open markets: set()
+2025-08-06 20:25:43,031 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:44,555 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:45,351 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:45,355 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:45,355 DEBUG: Pending stop order markets: set()
+2025-08-06 20:25:46,647 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:50,355 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:25:50,362 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:51,748 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:52,531 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:52,535 DEBUG: Open markets: set()
+2025-08-06 20:25:52,537 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:54,060 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:54,066 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:54,491 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:54,494 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:54,495 DEBUG: Pending stop order markets: set()
+2025-08-06 20:25:55,812 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:25:55,816 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:25:56,658 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:25:58,921 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:25:59,495 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:25:59,497 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:01,793 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:01,797 DEBUG: Open markets: set()
+2025-08-06 20:26:01,799 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:02,497 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:02,819 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:03,962 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:03,966 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:03,966 DEBUG: Pending stop order markets: set()
+2025-08-06 20:26:04,629 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:26:04,633 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:26:04,633 INFO: Webhook processed for bot 1.0: action=sell, symbol=BTCUSDT, result={'paper_trade': None, 'live_trade': None, 'positions': None}
+2025-08-06 20:26:04,634 INFO: 127.0.0.1 - - [06/Aug/2025 20:26:04] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:26:05,316 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=SOLUSDT HTTP/1.1" 200 389
+2025-08-06 20:26:05,320 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:26:05,320 INFO: Webhook processed for bot 1.0: action=sell, symbol=SOLUSDT, result={'paper_trade': None, 'live_trade': None, 'positions': None}
+2025-08-06 20:26:05,321 INFO: 127.0.0.1 - - [06/Aug/2025 20:26:05] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:26:05,819 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:07,934 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:07,949 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:08,703 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:08,928 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:08,966 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:26:08,969 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:09,901 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:09,905 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:10,909 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=DOGEUSDT HTTP/1.1" 200 393
+2025-08-06 20:26:10,913 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:26:10,913 INFO: Webhook processed for bot 1.0: action=sell, symbol=DOGEUSDT, result={'paper_trade': None, 'live_trade': None, 'positions': None}
+2025-08-06 20:26:10,914 INFO: 127.0.0.1 - - [06/Aug/2025 20:26:10] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:26:10,951 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:11,167 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:11,171 DEBUG: Open markets: set()
+2025-08-06 20:26:11,173 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:13,167 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:13,171 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:13,171 DEBUG: Pending stop order markets: set()
+2025-08-06 20:26:18,172 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:26:18,178 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:19,907 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:20,298 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:20,302 DEBUG: Open markets: set()
+2025-08-06 20:26:20,305 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:20,958 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:21,964 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:21,970 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:22,462 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:22,467 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:22,467 DEBUG: Pending stop order markets: set()
+2025-08-06 20:26:23,121 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:24,162 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:24,171 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:24,568 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:26,737 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=AVAXUSDT HTTP/1.1" 200 391
+2025-08-06 20:26:26,741 INFO: Live trading disabled for bot 1.0, only paper trade processed
+2025-08-06 20:26:26,741 INFO: Webhook processed for bot 1.0: action=sell, symbol=AVAXUSDT, result={'paper_trade': None, 'live_trade': None, 'positions': None}
+2025-08-06 20:26:26,742 INFO: 127.0.0.1 - - [06/Aug/2025 20:26:26] "POST /webhook HTTP/1.1" 200 -
+2025-08-06 20:26:27,467 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:26:27,470 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:29,789 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:29,793 DEBUG: Open markets: set()
+2025-08-06 20:26:29,796 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:31,839 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:31,843 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:31,843 DEBUG: Pending stop order markets: set()
+2025-08-06 20:26:33,127 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:34,174 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:35,411 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:36,585 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:36,600 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:36,843 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:26:36,849 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:38,703 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:38,707 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:38,918 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:38,922 DEBUG: Open markets: set()
+2025-08-06 20:26:38,925 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:40,994 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:40,997 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:40,998 DEBUG: Pending stop order markets: set()
+2025-08-06 20:26:45,422 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:45,998 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:26:46,005 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:47,541 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:48,045 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:48,049 DEBUG: Open markets: set()
+2025-08-06 20:26:48,051 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:48,710 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:50,380 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:50,384 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:50,384 DEBUG: Pending stop order markets: set()
+2025-08-06 20:26:50,808 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:50,814 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:53,173 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:53,177 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:55,384 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:26:55,387 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:57,501 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:26:57,510 DEBUG: Open markets: set()
+2025-08-06 20:26:57,516 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:57,552 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:26:59,311 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:26:59,315 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:26:59,315 DEBUG: Pending stop order markets: set()
+2025-08-06 20:26:59,526 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:03,183 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:04,315 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:27:04,318 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:04,323 DEBUG: check_and_trigger_kill_switch: bot_id=2.0, day_start=1005.2187321389605, current_total_account_balance=1006.9519448434571, daily_pl=0.17242144909184054
+2025-08-06 20:27:04,325 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:05,332 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:05,338 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:06,239 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 391
+2025-08-06 20:27:06,285 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:27:06,286 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:27:06,308 INFO: 127.0.0.1 - - [06/Aug/2025 20:27:06] "GET /dashboard?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:27:06,455 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:06,459 DEBUG: Open markets: set()
+2025-08-06 20:27:06,461 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:06,894 INFO: 127.0.0.1 - - [06/Aug/2025 20:27:06] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:27:07,505 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:07,509 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:08,607 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:08,611 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:08,611 DEBUG: Pending stop order markets: set()
+2025-08-06 20:27:09,537 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:11,635 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:12,186 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:27:12,187 INFO: Starting ensure_sl_tp_orders
+2025-08-06 20:27:12,196 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:12,198 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:13,611 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:27:13,616 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:14,127 DEBUG: check_and_trigger_kill_switch: bot_id=2.0, day_start=1005.2187321389605, current_total_account_balance=1006.9519448434571, daily_pl=0.17242144909184054
+2025-08-06 20:27:14,130 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:15,728 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:15,737 DEBUG: Open markets: set()
+2025-08-06 20:27:15,743 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:16,163 DEBUG: https://api.coinex.com:443 "GET /v2/futures/index?market=BTCUSDT HTTP/1.1" 200 394
+2025-08-06 20:27:16,221 DEBUG: OpenVPN is running, attempting to retrieve location
+2025-08-06 20:27:16,222 DEBUG: vpn_is_enabled: returning is_enabled=True, location=Unknown
+2025-08-06 20:27:16,245 INFO: 127.0.0.1 - - [06/Aug/2025 20:27:16] "GET /dashboard?bot=2.0 HTTP/1.1" 200 -
+2025-08-06 20:27:16,949 INFO: 127.0.0.1 - - [06/Aug/2025 20:27:16] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:27:17,512 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:17,729 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:17,733 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:17,734 DEBUG: Pending stop order markets: set()
+2025-08-06 20:27:18,258 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:19,787 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:19,794 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:20,535 DEBUG: https://api.coinex.com:443 "GET /v2/assets/futures/balance HTTP/1.1" 200 178
+2025-08-06 20:27:20,538 DEBUG: get_futures_balance: raw response={'code': 0, 'data': [{'available': '106.30331864317248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '0', 'transferrable': '106.30331864317248683157', 'unrealized_pnl': '0'}], 'message': 'OK'}
+2025-08-06 20:27:20,539 DEBUG: safe_usdt_balance: raw balance=106.30331864317248683157, type=<class 'str'>
+2025-08-06 20:27:20,541 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:21,645 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:22,189 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:22,193 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:22,620 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:22,623 DEBUG: get_open_positions: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'has_next': False}}
+2025-08-06 20:27:22,668 INFO: 127.0.0.1 - - [06/Aug/2025 20:27:22] "GET /live_trading HTTP/1.1" 200 -
+2025-08-06 20:27:22,734 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:27:22,736 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:23,187 INFO: 127.0.0.1 - - [06/Aug/2025 20:27:23] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:27:23,747 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:24,900 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:24,904 DEBUG: Open markets: set()
+2025-08-06 20:27:24,908 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:27,270 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:27,280 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:27,281 DEBUG: Pending stop order markets: set()
+2025-08-06 20:27:32,199 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:32,281 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:27:32,286 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:33,754 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:34,251 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:34,252 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:34,255 DEBUG: Open markets: set()
+2025-08-06 20:27:34,263 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:34,264 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:35,716 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:36,408 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:36,410 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:36,413 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:36,416 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:36,417 DEBUG: Pending stop order markets: set()
+2025-08-06 20:27:41,417 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:27:41,423 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:43,613 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:43,617 DEBUG: Open markets: set()
+2025-08-06 20:27:43,619 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:43,926 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:45,684 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:45,688 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:45,688 DEBUG: Pending stop order markets: set()
+2025-08-06 20:27:45,723 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:46,386 DEBUG: https://api.coinex.com:443 "GET /v2/assets/futures/balance HTTP/1.1" 200 178
+2025-08-06 20:27:46,390 DEBUG: get_futures_balance: raw response={'code': 0, 'data': [{'available': '106.30331864317248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '0', 'transferrable': '106.30331864317248683157', 'unrealized_pnl': '0'}], 'message': 'OK'}
+2025-08-06 20:27:46,390 DEBUG: safe_usdt_balance: raw balance=106.30331864317248683157, type=<class 'str'>
+2025-08-06 20:27:46,392 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:46,419 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:47,707 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:48,589 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:48,595 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:48,852 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:48,856 DEBUG: get_open_positions: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'has_next': False}}
+2025-08-06 20:27:48,899 INFO: 127.0.0.1 - - [06/Aug/2025 20:27:48] "GET /live_trading HTTP/1.1" 200 -
+2025-08-06 20:27:49,373 INFO: 127.0.0.1 - - [06/Aug/2025 20:27:49] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:27:50,356 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:50,359 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:50,688 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:27:50,691 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:52,672 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:27:52,682 DEBUG: Open markets: set()
+2025-08-06 20:27:52,688 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:54,715 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:27:54,720 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:27:54,720 DEBUG: Pending stop order markets: set()
+2025-08-06 20:27:57,714 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:59,720 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:27:59,723 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:27:59,842 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:00,363 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:01,961 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:01,967 DEBUG: Open markets: set()
+2025-08-06 20:28:01,971 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:02,661 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:02,675 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:04,028 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:28:04,032 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:28:04,032 DEBUG: Pending stop order markets: set()
+2025-08-06 20:28:04,788 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:28:04,793 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:28:09,032 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:28:09,037 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:09,775 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:09,850 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:11,132 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:11,138 DEBUG: Open markets: set()
+2025-08-06 20:28:11,141 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:11,677 DEBUG: https://api.coinex.com:443 "GET /v2/assets/futures/balance HTTP/1.1" 200 178
+2025-08-06 20:28:11,684 DEBUG: get_futures_balance: raw response={'code': 0, 'data': [{'available': '106.30331864317248683157', 'ccy': 'USDT', 'frozen': '0', 'margin': '0', 'transferrable': '106.30331864317248683157', 'unrealized_pnl': '0'}], 'message': 'OK'}
+2025-08-06 20:28:11,685 DEBUG: safe_usdt_balance: raw balance=106.30331864317248683157, type=<class 'str'>
+2025-08-06 20:28:11,688 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:11,830 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:13,280 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:28:13,284 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:28:13,284 DEBUG: Pending stop order markets: set()
+2025-08-06 20:28:13,495 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:13,499 DEBUG: get_open_positions: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'has_next': False}}
+2025-08-06 20:28:13,543 INFO: 127.0.0.1 - - [06/Aug/2025 20:28:13] "GET /live_trading HTTP/1.1" 200 -
+2025-08-06 20:28:14,006 INFO: 127.0.0.1 - - [06/Aug/2025 20:28:14] "[36mGET /static/COINBO.png HTTP/1.1[0m" 304 -
+2025-08-06 20:28:14,797 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:16,954 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:16,961 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:18,285 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:28:18,287 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:19,008 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:28:19,012 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:28:20,399 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:20,407 DEBUG: Open markets: set()
+2025-08-06 20:28:20,411 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:21,838 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:22,141 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-stop-order?market_type=FUTURES HTTP/1.1" 200 77
+2025-08-06 20:28:22,145 DEBUG: get_all_pending_stop_orders: raw response={'code': 0, 'data': [], 'message': 'OK', 'pagination': {'total': 0, 'has_next': False}}
+2025-08-06 20:28:22,146 DEBUG: Pending stop order markets: set()
+2025-08-06 20:28:23,761 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:27,146 INFO: Starting clean_orphan_stop_orders
+2025-08-06 20:28:27,149 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:28,808 DEBUG: check_and_trigger_kill_switch: bot_id=1.0, day_start=991.2789003809196, current_total_account_balance=987.8832244044772, daily_pl=-0.3425550543986665
+2025-08-06 20:28:28,811 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:29,015 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443
+2025-08-06 20:28:29,317 DEBUG: https://api.coinex.com:443 "GET /v2/futures/pending-position?market_type=FUTURES HTTP/1.1" 200 67
+2025-08-06 20:28:29,324 DEBUG: Open markets: set()
+2025-08-06 20:28:29,329 DEBUG: Starting new HTTPS connection (1): api.coinex.com:443

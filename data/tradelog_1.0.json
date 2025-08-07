@@ -1,0 +1,58 @@
+[
+  {
+    "time": "2025-08-02 00:13:11",
+    "symbol": "BTCUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 1,
+    "bot": "1.0"
+  },
+  {
+    "time": "2025-08-02 00:16:02",
+    "symbol": "PEPEUSD",
+    "action": "sell",
+    "side": "flat",
+    "size": 0,
+    "bot": "1.0"
+  },
+  {
+    "time": "2025-08-02 00:28:57",
+    "symbol": "BTCUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 2,
+    "bot": "1.0"
+  },
+  {
+    "time": "2025-08-02 00:30:46",
+    "symbol": "BTCUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 3,
+    "bot": "1.0"
+  },
+  {
+    "time": "2025-08-02 00:37:03",
+    "symbol": "DOGEUSDT",
+    "action": "sell",
+    "side": "flat",
+    "size": 0,
+    "bot": "1.0"
+  },
+  {
+    "time": "2025-08-02 01:16:43",
+    "symbol": "BTCUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 4,
+    "bot": "1.0"
+  },
+  {
+    "time": "2025-08-02 01:22:47",
+    "symbol": "BTCUSDT",
+    "action": "buy",
+    "side": "long",
+    "size": 5,
+    "bot": "1.0"
+  }
+]
